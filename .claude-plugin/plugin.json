@@ -1,0 +1,8 @@
+{
+  "name": "research-team",
+  "version": "0.1.0",
+  "description": "A team of tiered research subagents and commands that produce cited REPORT.md and HANDOFF.md files cheaply.",
+  "author": {
+    "name": "karnamsuchit"
+  }
+}
