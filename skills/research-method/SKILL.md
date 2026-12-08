@@ -11,10 +11,11 @@ The main session is the Director. Follow the command file for its steps, and use
 - If the arguments are empty or invalid, print the command's usage line (from `argument-hint`) and stop. Spawn nothing, create no folder.
 
 ## 2. Job folder
-- Path: `research/YYYY-MM-DD-<command>-<slug>/` in the current project, with a `notes/` subfolder. `<slug>` is lowercase ASCII kebab-case, at most 40 characters.
+- Path: `research/YYYY-MM-DD-<command>-<slug>/` in the current project, with a `notes/` subfolder. `<slug>` is lowercase ASCII kebab-case, at most 40 characters. Build it the same way every time: lowercase, delete dots and apostrophes ("Next.js" gives `nextjs`), turn every other run of non-alphanumerics into one hyphen, and keep every word of the input.
 - If the folder exists, use `-2`, then `-3`. Never touch or overwrite an earlier run.
 
 ## 3. KB check (before any spawn)
+- List the KB folder first. A file whose name matches the slug when hyphens are ignored is the same topic: use its name as the slug.
 - Read the matching file: `kb/companies/<slug>.md`, `kb/themes/<slug>.md` or `kb/tech/<slug>.md`.
 - Fresh means `updated` is under 30 days old (companies, themes) or under 60 days old (tech).
 - Fresh: pass the KB path to the agents, and limit the research to what changed since `updated`. Stale or missing: research in full. Note the status in the brief.

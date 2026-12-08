@@ -268,3 +268,4 @@ Claude Code 2.1.339, Director on Sonnet, one run each, empty workspaces, no `--r
 `/tech-select "auth for a Next.js app" --review`: success, $0.75 (CLI estimate), about 273 s.
 - The red team ran on Sonnet, made 3 searches (cap 3) and no fetches, and wrote `02-redteam.md` with 3 must-fix rows. The editor carried all 3 into Risks. `HANDOFF.md` is 399 words (cap 500). All agents held their search and fetch caps.
 - New, minor: the same need got the slug `auth-for-a-next-js-app` here and `auth-for-a-nextjs-app` in the earlier run, so a `kb/tech/` entry could be missed on a re-run.
+- Fix for the slug bug (2026-12-08): `research-method` now fixes how slugs are built and matches existing KB files ignoring hyphens. Checked statically only, not re-run live.

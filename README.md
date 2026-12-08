@@ -4,6 +4,10 @@
 
 `/research-team:brief Vercel` → a 600-word company snapshot in which every finding carries a source ID, a date and a High/Med/Low confidence label.
 
+[![plugin checks](https://github.com/karnamsuchit/research-team/actions/workflows/check.yml/badge.svg)](https://github.com/karnamsuchit/research-team/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+![Replay of a real brief run: agents spawning, then the report summary](docs/assets/brief-replay.gif)
+
 ---
 
 ## Why it exists
@@ -155,6 +159,12 @@ Treat Vercel as a well-funded company with real security risks to check before r
 
 The labels show how far to trust each line: the primary-source security bulletin is **High**, while conflicting revenue estimates and the analyst's own inference are **Low**.
 
+![The sample report rendered on GitHub](docs/assets/report-on-github.png)
+
+With `--review`, the red team writes a table of problems ([full file](docs/samples/tech-select-02-redteam.md)):
+
+![Red-team table with claim, file, issue, severity and fix](docs/assets/redteam-table.png)
+
 ## Quickstart
 
 **Prerequisites:** [Claude Code](https://docs.claude.com/en/docs/claude-code) installed and signed in. Live runs use your Claude credits.
@@ -225,9 +235,8 @@ Claude Code plugin system (`.claude-plugin/plugin.json`, `agents/`, `commands/`,
 **Status:** v0.1.0. Phases 1–2 QA'd, plus a post-fix smoke run. All 9 commands, 7 agents and 8 skills are implemented and pass the static checker.
 
 **Roadmap** (from the spec and QA report):
-- [ ] Stable topic slugs, so repeat questions reuse the knowledge base.
 - [ ] Live QA for `/deep-dive`, `/compare` and `/landscape` (ambiguous names, thin information, `-2` re-runs).
-- [ ] CI: run `check-plugin.sh` and `claude plugin validate .` on every push.
+- [ ] CI: also run `claude plugin validate .` (CI runs `check-plugin.sh` today).
 - [ ] Optional paid data sources via MCP (spec Q1, deferred).
 - [ ] Callable by a "Software Factory" lead agent through `HANDOFF.md` (the spec's secondary user).
 
