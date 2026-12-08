@@ -262,3 +262,9 @@ Claude Code 2.1.339, Director on Sonnet, one run each, empty workspaces, no `--r
 - P2-B6: `wc` was denied in both runs because a local shell hook rewrote the command; the Director counted another way. Not tested without the hook.
 - New, minor: the search cap overrun above. Caps are instructions to the agent, not enforced limits.
 - Not checked: the report's facts against the linked pages.
+
+### Red-team run (2026-12-08)
+
+`/tech-select "auth for a Next.js app" --review`: success, $0.75 (CLI estimate), about 273 s.
+- The red team ran on Sonnet, made 3 searches (cap 3) and no fetches, and wrote `02-redteam.md` with 3 must-fix rows. The editor carried all 3 into Risks. `HANDOFF.md` is 399 words (cap 500). All agents held their search and fetch caps.
+- New, minor: the same need got the slug `auth-for-a-next-js-app` here and `auth-for-a-nextjs-app` in the earlier run, so a `kb/tech/` entry could be missed on a re-run.

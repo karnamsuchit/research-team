@@ -214,7 +214,7 @@ I built this plugin the way it works: with a team of AI agents under written rul
 - **Designed for cost.** Model tiering, caps, a single fix-up round and KB reuse were all decisions made in the spec, with trade-offs recorded (for example, `/deep-dive`, `/compare` and `/landscape` are checked statically rather than run live, to save credits).
 - **Decisions I made:** I built this to help me research skills and tools before choosing them. I wanted answers I could check, so findings carry sources, dates and confidence levels. A cheap model gathers the sources, and a red-team agent can challenge the conclusions.
 
-**Known limitations.** `/brief` and `/tech-select` have been run live on the current version, and `/ask` on an earlier one. The other six commands are only checked statically. The red team has not been run live. Agents can't count words, so word caps rely on section budgets plus a Director `wc -w` pass. There are no paid data sources (web only, by design for v1).
+**Known limitations.** `/brief` and `/tech-select` have been run live on the current version, and `/ask` on an earlier one. The other six commands are only checked statically. The red team has been run live once, through `/tech-select --review`. Agents can't count words, so word caps rely on section budgets plus a Director `wc -w` pass. There are no paid data sources (web only, by design for v1).
 
 ## Tech stack
 
@@ -225,7 +225,7 @@ Claude Code plugin system (`.claude-plugin/plugin.json`, `agents/`, `commands/`,
 **Status:** v0.1.0. Phases 1–2 QA'd, plus a post-fix smoke run. All 9 commands, 7 agents and 8 skills are implemented and pass the static checker.
 
 **Roadmap** (from the spec and QA report):
-- [ ] A live `--review` run to exercise the red team.
+- [ ] Stable topic slugs, so repeat questions reuse the knowledge base.
 - [ ] Live QA for `/deep-dive`, `/compare` and `/landscape` (ambiguous names, thin information, `-2` re-runs).
 - [ ] CI: run `check-plugin.sh` and `claude plugin validate .` on every push.
 - [ ] Optional paid data sources via MCP (spec Q1, deferred).
