@@ -1,12 +1,30 @@
-# research-team
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <img src="docs/assets/banner-light.svg" alt="research-team: a Claude Code plugin. One command, a cited research report, a team of seven agents." width="100%">
+</picture>
 
-**A Claude Code plugin that turns one slash command into a cited research report, written by a tiered team of seven AI agents with a built-in red-team reviewer.**
+**Type one slash command, get a research report where every claim has a source, a date and a trust label.** A tiered team of seven AI agents does the work, and a red-team agent attacks the weak claims before you see them.
 
-`/research-team:brief Vercel` → a 600-word company snapshot in which every finding carries a source ID, a date and a High/Med/Low confidence label.
+[![plugin checks](https://github.com/karnamsuchit/research-team/actions/workflows/check.yml/badge.svg)](https://github.com/karnamsuchit/research-team/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![version](https://img.shields.io/badge/version-0.1.0-3dbdaa) ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-3dbdaa)
 
-[![plugin checks](https://github.com/karnamsuchit/research-team/actions/workflows/check.yml/badge.svg)](https://github.com/karnamsuchit/research-team/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/research-dark.svg">
+  <img src="docs/assets/research-light.svg" alt="A small pixel-art robot researcher tosses source cards onto a report, then stamps it CITED." width="520">
+</picture>
+
+```text
+/research-team:brief Vercel     →  a one-page company snapshot, about 600 words, sources attached
+```
 
 ![Replay of a real brief run: agents spawning, then the report summary](docs/assets/brief-replay.gif)
+
+### Try it in 3 steps
+
+1. Install and sign in to [Claude Code](https://docs.claude.com/en/docs/claude-code). Live runs use your Claude credits (a brief cost about $0.75 in my last test).
+2. Run `claude --plugin-dir /path/to/research-team` from the folder where you want results.
+3. Type `/research-team:brief <a company>`. It takes a few minutes. Allow web search and fetch when Claude asks, or the agents cannot gather sources.
+
+Full setup and the cheaper `/ask` command are in [Quickstart](#quickstart).
 
 ---
 
@@ -52,6 +70,9 @@ Running any command with no arguments prints its usage line and does nothing els
 
 ## Agents
 
+<details>
+<summary>The seven agents: model, role, tools and caps</summary>
+
 | Agent | Model | Role (one line) | Tools | Caps |
 |---|---|---|---|---|
 | `rt-scout` | Haiku | Gathers and ranks raw sources into `01-sources.md`, primary first, with no analysis. | WebSearch, WebFetch, Read, Write | 6 searches, 3 fetches, 8 turns |
@@ -64,7 +85,12 @@ Running any command with no arguments prints its usage line and does nothing els
 
 Every agent sets `omitClaudeMd: true` and has an explicit `tools` list with no `Agent` or `Task`, so no subagent can spawn subagents. The main session acts as the **Director**: it plans, spawns, enforces caps and signs off.
 
+</details>
+
 ## Skills
+
+<details>
+<summary>The eight skills that hold the shared rules</summary>
 
 | Skill | One line |
 |---|---|
@@ -76,6 +102,8 @@ Every agent sets `omitClaudeMd: true` and has an explicit `tools` list with no `
 | `tech-due-diligence` | A checklist for judging a company's technology, and a rubric for comparing technology options. |
 | `market-sizing` | Top-down and bottom-up TAM/SAM/SOM, a competitor matrix, and trend and regulation checks. |
 | `product-teardown` | Feature matrix, pricing breakdown, review mining and roadmap signals. |
+
+</details>
 
 ## Architecture
 
@@ -93,7 +121,7 @@ flowchart TD
         FULL --> BRIEF
     end
 
-    BRIEF --> S["rt-scout · Haiku<br/>≤6 searches, ≤3 fetches<br/>→ 01-sources.md (≤25, primary first)"]
+    BRIEF --> S["rt-scout · Haiku<br/>≤6 searches, ≤3 fetches (3 and 1 if KB fresh)<br/>→ 01-sources.md (≤25, primary first)"]
 
     S --> B["rt-business-strategist · Sonnet"]
     S --> T["rt-tech-architect · Sonnet"]

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" role="img" aria-label="research-team: a Claude Code plugin. One command, a cited research report, a team of seven agents.">
+<rect width="900" height="190" rx="10" fill="#f6f8fa"/>
+<rect x="0" y="0" width="8" height="190" rx="4" fill="#0f8b7a"/>
+<g stroke="#0f8b7a" stroke-width="2" fill="none" opacity="0.9"><path d="M640 80h60M740 80h60M640 110h120M800 110h30"/><circle cx="720" cy="80" r="6"/><circle cx="780" cy="110" r="6"/><circle cx="850" cy="80" r="6" fill="#0f8b7a"/></g>
+<text x="40" y="85" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5" fill="#1f2328">research-team</text>
+<text x="40" y="123" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="600" fill="#0f8b7a">One command. A cited research report.</text>
+<text x="40" y="155" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#57606a">A Claude Code plugin with 7 agents and a red-team reviewer</text>
+</svg>
